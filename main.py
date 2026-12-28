@@ -1,10 +1,80 @@
 total_amount = 0
-item = "Chai"
-amount = 20
-print("The price of " + item + " is: ", amount)
-total_amount = amount
-item = input("Enter the item name: ").strip().title()
-amount = float(input(" Enter the price: "))
-total_amount = total_amount + amount
-print(f"{item:<10}${amount:.2f}")
-print(f"total:    ${total_amount:.2f}")
+final_amount = 0
+items = []
+prices = []
+budget = float(input("What is your budget: "))
+
+def big_avg_cal():
+     max_price = max(prices)
+     position = prices.index(max_price)               
+     costly_item = items[position]
+     avg_cost = sum(prices)/len(items)
+     print("Costliest Item: ", costly_item)
+     print(f"Highest Cost:    ${max_price:.2f}")
+     print(f"Average Cost:    ${avg_cost:.2f}")
+          
+
+def cal():
+     print("*****************")
+     for item, price in zip(items, prices):
+          print(item, price)
+     print(f"total expense:    ${final_amount:.2f}")
+     big_avg_cal()
+
+
+def show_buy():
+        if buy:
+            print(f"{item:<10}${amount:.2f}")
+            print(f"total     ${final_amount:.2f}")
+        else:
+            cal()
+
+def show_cond():
+        if not cond: # End of shooping
+            cal()
+        else:
+            pass
+
+def shopping_done():
+     shopping: str = input("Do you want to continue your shopping (Y/N): ")
+     return shopping
+
+def decision():
+     shopping = shopping_done()
+     if str.upper(shopping) == 'N':
+          cond = False
+     else:
+          cond = True
+     return cond
+
+cond = True
+while cond:
+    item = input("Enter the item name: ").strip().title()
+    if item == "":
+         continue
+    elif item == "Done":
+         break
+    items.append(item)
+    amount = float(input("Enter the price: "))
+    prices.append(amount)
+    total_amount = total_amount + amount
+    if total_amount < budget * 0.8:
+        final_amount = total_amount
+        buy = True
+        show_buy()
+        print("Within Budget..")
+        cond = decision()
+        show_cond()
+    elif total_amount >= budget * 0.8 and total_amount <= budget:
+        final_amount = total_amount
+        buy = True
+        show_buy()
+        print("Close to Budget..")
+        cond = decision()
+        show_cond()
+    elif total_amount > budget:
+        final_amount = total_amount
+        print("Over Budget..")
+        buy = False
+        cond = False
+        show_buy()
