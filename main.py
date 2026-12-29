@@ -2,6 +2,7 @@ total_amount = 0
 final_amount = 0
 items = []
 prices = []
+categories = ("Food", "Travel", "Fun", "Other")
 budget = float(input("What is your budget: "))
 
 def big_avg_cal():
@@ -9,22 +10,22 @@ def big_avg_cal():
      position = prices.index(max_price)               
      costly_item = items[position]
      avg_cost = sum(prices)/len(items)
-     print("Costliest Item: ", costly_item)
+     print("Costliest Item: ",costly_item)
      print(f"Highest Cost:    ${max_price:.2f}")
      print(f"Average Cost:    ${avg_cost:.2f}")
           
 
 def cal():
-     print("*****************")
-     for item, price in zip(items, prices):
-          print(item, price)
-     print(f"total expense:    ${final_amount:.2f}")
+     print("*******Expenses**********")
+     for item, price, category in zip(items, prices, categories):
+          print(f"{item:<10}${price:.2f} {category}")
+     print(f"total expense:   ${final_amount:.2f}")
      big_avg_cal()
 
 
 def show_buy():
         if buy:
-            print(f"{item:<10}${amount:.2f}")
+            print(f"{item:<10}${amount:.2f} {category}")
             print(f"total     ${final_amount:.2f}")
         else:
             cal()
@@ -57,6 +58,9 @@ while cond:
     items.append(item)
     amount = float(input("Enter the price: "))
     prices.append(amount)
+    category = input("Enter the category name: ").strip().title()
+    if category not in categories:
+         category = "Other"
     total_amount = total_amount + amount
     if total_amount < budget * 0.8:
         final_amount = total_amount
