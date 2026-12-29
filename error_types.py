@@ -14,3 +14,4 @@ print(f"total:    ${total_amount:.2f}")
 #value error : int("item")/int(45.8) -- can not convert string to int or float to int 
 #index error : item(0:10) -- (10-1)th position does not exists
 #ZeroDivisionError : print(10/0)
+#AttributeError : date(18, "Dec", 2026), date.append(10) -- append does not exists in tuple 
