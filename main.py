@@ -21,7 +21,8 @@ def cal():
      for item, price, category in zip(items, prices, categories):
           print(f"{item:<10}${price:.2f} {category}")
      print(f"total expense:   ${final_amount:.2f}")
-     print("Categories Spend: ", ", ".join(cat_used))
+     print("Categories Spend: ", ", ".join(sorted(cat_used)))
+     print("Categories Not Spend: ", ", ".join(sorted(set(categories)-cat_used)))
      big_avg_cal()
 
 
